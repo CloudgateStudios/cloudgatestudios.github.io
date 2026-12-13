@@ -11,6 +11,9 @@ export default function (eleventyConfig) {
   // Passthrough copies
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({ "CNAME": "CNAME" });
+  // Apple app site association: lets Oggi catch its OAuth redirect to
+  // https://cloudgatestudios.com/oggi/oauth/ticktick. Served as-is, no extension.
+  eleventyConfig.addPassthroughCopy({ "src/.well-known": ".well-known" });
 
   // Collections
   eleventyConfig.addCollection("posts", (api) =>
