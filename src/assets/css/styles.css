@@ -1228,8 +1228,102 @@ ul {
   font-weight: 500;
 }
 
+/* Press kit page: one readable column, like the privacy policy, with wider
+   room for the screenshot previews. */
+.press-kit-body {
+  padding: var(--space-16) var(--container-pad);
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.press-kit-body h2 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-4);
+}
+
+.press-kit-body h2:first-child {
+  margin-top: 0;
+}
+
+.press-kit-body p,
+.press-kit-body li {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.press-kit-body p {
+  margin-bottom: var(--space-4);
+}
+
+.press-kit-body ul {
+  list-style: disc;
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.press-kit-body li strong {
+  color: var(--color-text);
+}
+
+.press-kit-body a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.press-kit-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-3) var(--space-8);
+}
+
+.press-kit-facts dt {
+  font-weight: 600;
+}
+
+.press-kit-facts dd {
+  color: var(--color-text-muted);
+}
+
+/* Unfilled content, loud on purpose so it can't ship unnoticed. */
+.press-kit-placeholder {
+  background-color: #fff3a3;
+  color: #5c4a00;
+  font-weight: 600;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.press-kit-figure {
+  margin-bottom: var(--space-8);
+}
+
+.press-kit-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.press-kit-figure figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 /* Responsive */
 @media (max-width: 639px) {
+  .press-kit-facts {
+    grid-template-columns: 1fr;
+    gap: var(--space-1) 0;
+  }
+
+  .press-kit-facts dd {
+    margin-bottom: var(--space-3);
+  }
+
   .app-detail-hero-content {
     flex-direction: column;
     text-align: center;
